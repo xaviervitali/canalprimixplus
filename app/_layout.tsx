@@ -7,6 +7,8 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { UserProvider } from '@/contexts/UserContext';
+import ResponsiveContainer from '@/components/ResponsiveContainer';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -49,11 +51,18 @@ function RootLayoutNav() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-      </Stack>
-    </ThemeProvider>
+    <UserProvider>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <ResponsiveContainer>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="movie/[id]" options={{ headerShown: false }} />
+            <Stack.Screen name="serie/[id]" options={{ headerShown: false }} />
+            <Stack.Screen name="person/[id]" options={{ headerTintColor: '#fff', title: '' }} />
+            <Stack.Screen name="search" options={{ title: 'Recherche', headerBackTitle: 'Retour' }} />
+          </Stack>
+        </ResponsiveContainer>
+      </ThemeProvider>
+    </UserProvider>
   );
 }

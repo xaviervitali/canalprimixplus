@@ -1,38 +1,92 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
+import React from 'react';
 
-// This file is web-only and used to configure the root HTML for every
-// web page during static rendering.
-// The contents of this function only run in Node.js environments and
-// do not have access to the DOM or browser APIs.
 export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
 
-        {/* 
-          Disable body scrolling on web. This makes ScrollView components work closer to how they do on native. 
-          However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
-        */}
+        {/* Reset scroll pour ScrollView sur web */}
         <ScrollViewStyleReset />
 
-        {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
-        <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
-        {/* Add any additional <head> elements that you want globally available on web... */}
+        {/* CSS global */}
+        <style dangerouslySetInnerHTML={{ __html: globalStyles }} />
       </head>
       <body>{children}</body>
     </html>
   );
 }
 
-const responsiveBackground = `
-body {
-  background-color: #fff;
+const globalStyles = `
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-@media (prefers-color-scheme: dark) {
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background-color: #000; /* Toujours noir sur les bords (desktop) */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 100%;
+}
+
+/* Mobile : le body prend tout l'écran avec le thème du système */
+@media (max-width: 900px) {
   body {
-    background-color: #000;
+    background-color: #fff;
   }
-}`;
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #000;
+    }
+  }
+}
+
+/* Desktop : contenu centré avec fond adapté, bords noirs */
+@media (min-width: 901px) {
+  body {
+    background-color: #000; /* Bords toujours noirs */
+    display: flex;
+    justify-content: center;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 900px;
+    background-color: #fff; /* Contenu avec thème */
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #root {
+      background-color: #000;
+      box-shadow: 0 0 50px rgba(255,255,255,0.05);
+    }
+  }
+}
+`;

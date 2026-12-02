@@ -14,9 +14,32 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.canalprimixplus.app",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "nflx",
+          "aiv",
+          "disneyplus",
+          "videos",
+          "canalplus",
+          "mycanal",
+          "paramountplus",
+          "crunchyroll",
+          "nflx",
+          "aiv",
+          "disneyplus",
+          "videos",
+          "canalplus",
+          "mycanal",
+          "paramountplus",
+          "crunchyroll"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.canalprimixplus.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -34,6 +57,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c57eb53c-fe0c-4c63-a401-6b55a2bfd03c"
+      }
+    },
+    "owner": "v38france"
   }
 }
